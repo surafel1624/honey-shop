@@ -1,0 +1,8 @@
+{
+  "name": "TAZMA (ጣዝማ) — Artisanal Ethiopian Highland Honey",
+  "description": "Bilingual luxury flagship storefront for TAZMA, single-origin raw Ethiopian highland honey harvested at 2,850m from Tigray and Harenna cloud forests.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

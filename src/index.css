@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #0B1F12;
+  --color-forest-deep: #07150C;
+  --color-forest-canopy: #143220;
+  --color-ivory: #FAF8F3;
+  --color-ivory-warm: #F2EDE1;
+  --color-stone-warm: #E7DFCE;
+  --color-amber-liquid: #E59A18;
+  --color-amber-bright: #F4B942;
+  --color-amber-deep: #B56E08;
+  --color-ink: #1A1A17;
+  --color-ink-muted: #57534A;
+
+  --font-display: "Cormorant Garamond", "Noto Serif Ethiopic", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Ethiopic", system-ui, sans-serif;
+  --font-am-display: "Noto Serif Ethiopic", "Cormorant Garamond", serif;
+  --font-am-sans: "Noto Sans Ethiopic", "Plus Jakarta Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0B1F12;
+    color: #1A1A17;
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+  }
+
+  html[lang="am"] {
+    font-family: var(--font-am-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FAF8F3;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-display);
+}
+
+html[lang="am"] .font-editorial {
+  font-family: var(--font-am-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision hexagonal honeycomb clip-path */
+.hex-clip {
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+}
+
+/* Golden shimmer sweep animation on language switch */
+@keyframes goldenSweep {
+  0% {
+    transform: translateX(-115%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(135%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-golden-sweep {
+  animation: goldenSweep 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle organic floating motion for SVG bees */
+@keyframes beeHover {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(3deg);
+  }
+}
+
+.animate-bee-hover {
+  animation: beeHover 3.8s ease-in-out infinite;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  .animate-golden-sweep,
+  .animate-bee-hover {
+    animation: none !important;
+  }
+}
